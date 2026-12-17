@@ -9,7 +9,7 @@
 - **En-tête** : Salutation personnalisée (`Bonjour, Étudiant`), indicateur statut *Hors-ligne prêt* (pastille verte), toggle rapide Light/Dark Mode.
 - **Carte Héro Gamification** :
   - Jauge circulaire d'avancement global (`%` des chapitres complétés).
-  - Compteur **Streak** (ex. `🔥 5 jours consécutifs`) et total **XP** (`⭐ 420 XP`).
+  - Compteur **Streak** (ex. ` 5 jours consécutifs`) et total **XP** (` 420 XP`).
 - **Carte "Reprendre votre parcours"** : Dernier chapitre ouvert avec bouton CTA `Continuer` -> ouvre directement la leçon ou le défi.
 - **Aperçu des Modules & Badges récents** : Liste horizontale des derniers badges obtenus.
 
