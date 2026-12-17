@@ -1,0 +1,189 @@
+@startuml PyMobile_ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "domain.model" {
+  class LearningModule {
+    +id: String
+    +title: String
+    +description: String
+    +orderIndex: Int
+    +iconName: String
+    +totalChapters: Int
+  }
+
+  class Chapter {
+    +id: String
+    +moduleId: String
+    +title: String
+    +orderIndex: Int
+    +estimatedMinutes: Int
+    +isUnlocked: Boolean
+    +isCompleted: Boolean
+  }
+
+  class Lesson {
+    +id: String
+    +chapterId: String
+    +title: String
+    +markdownContent: String
+    +codeExample: String
+    +orderIndex: Int
+  }
+
+  class CodeExercise {
+    +id: String
+    +chapterId: String
+    +title: String
+    +prompt: String
+    +starterCode: String
+    +solutionHint: String
+    +difficulty: Difficulty
+    +xpReward: Int
+  }
+
+  class TestCase {
+    +id: String
+    +exerciseId: String
+    +description: String
+    +assertionCode: String
+    +isHidden: Boolean
+  }
+
+  class QuizQuestion {
+    +id: String
+    +chapterId: String
+    +questionText: String
+    +options: List<String>
+    +correctOptionIndex: Int
+    +explanation: String
+  }
+
+  class ExecutionResult {
+    +stdout: String
+    +stderrRaw: String
+    +stderrFriendly: String?
+    +executionTimeMs: Long
+    +isSuccess: Boolean
+    +isTimeout: Boolean
+  }
+
+  class ValidationResult {
+    +allPassed: Boolean
+    +passedCount: Int
+    +totalCount: Int
+    +caseResults: List<TestCaseOutcome>
+    +executionResult: ExecutionResult
+  }
+
+  class UserProfile {
+    +id: String
+    +displayName: String
+    +totalXp: Int
+    +currentStreak: Int
+    +longestStreak: Int
+    +lastActiveDate: Long
+  }
+
+  class Badge {
+    +id: String
+    +title: String
+    +description: String
+    +criteriaCode: String
+    +earnedAt: Long?
+  }
+
+  enum Difficulty {
+    BEGINNER
+    INTERMEDIATE
+    ADVANCED
+  }
+}
+
+package "domain.repository" {
+  interface CurriculumRepository {
+    +observeModules(): Flow<List<LearningModule>>
+    +observeChapters(moduleId: String): Flow<List<Chapter>>
+    +getLessonByChapter(chapterId: String): Flow<List<Lesson>>
+    +getExerciseByChapter(chapterId: String): Flow<CodeExercise?>
+    +getQuizByChapter(chapterId: String): Flow<List<QuizQuestion>>
+  }
+
+  interface PythonRepository {
+    +executeCode(code: String, timeoutMs: Long): ExecutionResult
+    +validateExercise(exerciseId: String, userCode: String): ValidationResult
+  }
+
+  interface ProgressRepository {
+    +observeUserProfile(): Flow<UserProfile>
+    +observeBadges(): Flow<List<Badge>>
+    +markChapterCompleted(chapterId: String, earnedXp: Int)
+    +unlockNextChapter(currentChapterId: String)
+    +refreshDailyStreak()
+  }
+}
+
+package "domain.usecase" {
+  class ExecutePythonCodeUseCase {
+    +invoke(code: String): ExecutionResult
+  }
+  class ValidateExerciseUseCase {
+    +invoke(exerciseId: String, userCode: String): ValidationResult
+  }
+  class SubmitQuizUseCase {
+    +invoke(chapterId: String, answers: Map<String, Int>): QuizResult
+  }
+}
+
+package "data.python" {
+  interface PythonExecutionEngine {
+    +run(script: String, timeoutMs: Long): ExecutionResult
+  }
+  class ChaquopyPythonEngine {
+    -errorTranslator: PythonErrorTranslator
+    +run(script: String, timeoutMs: Long): ExecutionResult
+  }
+  class PythonErrorTranslator {
+    +translate(rawStderr: String): String
+  }
+}
+
+package "presentation.editor" {
+  class EditorViewModel {
+    +uiState: StateFlow<EditorUiState>
+    +onCodeChanged(newCode: String)
+    +onRunClicked()
+    +onValidateClicked()
+    +insertShortcut(symbol: String)
+  }
+  class EditorUiState {
+    +code: String
+    +isRunning: Boolean
+    +executionResult: ExecutionResult?
+    +validationResult: ValidationResult?
+    +showHint: Boolean
+  }
+}
+
+LearningModule "1" *-- "1..*" Chapter
+Chapter "1" *-- "1..*" Lesson
+Chapter "1" *-- "0..*" CodeExercise
+Chapter "1" *-- "0..*" QuizQuestion
+CodeExercise "1" *-- "1..*" TestCase
+CodeExercise --> Difficulty
+ValidationResult *-- ExecutionResult
+
+ExecutePythonCodeUseCase --> PythonRepository
+ValidateExerciseUseCase --> PythonRepository
+ValidateExerciseUseCase --> ProgressRepository
+SubmitQuizUseCase --> CurriculumRepository
+SubmitQuizUseCase --> ProgressRepository
+
+ChaquopyPythonEngine ..|> PythonExecutionEngine
+ChaquopyPythonEngine --> PythonErrorTranslator
+
+EditorViewModel --> ExecutePythonCodeUseCase
+EditorViewModel --> ValidateExerciseUseCase
+EditorViewModel *-- EditorUiState
+
+@enduml

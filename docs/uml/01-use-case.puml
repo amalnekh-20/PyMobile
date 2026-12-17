@@ -1,0 +1,58 @@
+@startuml PyMobile_UseCase
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Apprenant\n(Étudiant)" as Student
+actor "Moteur Python\n(Chaquopy)" as Chaquopy <<System>>
+actor "Service Cloud\n(Firebase/Sync)" as Cloud <<External>>
+
+rectangle "Système PyMobile (Application Android Offline-First)" {
+
+  package "Parcours & Cours" {
+    usecase "UC1 : Consulter les modules\net chapitres" as UC1
+    usecase "UC2 : Lire une leçon structurée\n(hors-ligne)" as UC2
+    usecase "UC3 : Débloquer le chapitre suivant\n(progression)" as UC3
+  }
+
+  package "Éditeur & Exécution Python" {
+    usecase "UC4 : Écrire du code Python\n(coloration, indentation, raccourcis)" as UC4
+    usecase "UC5 : Exécuter le code Python\n(stdout / stderr traduit)" as UC5
+    usecase "UC6 : Interrompre une boucle infinie\n(Timeout)" as UC6
+  }
+
+  package "Évaluation & Validation" {
+    usecase "UC7 : Résoudre un défi de code\n(tests unitaires cachés)" as UC7
+    usecase "UC8 : Passer le QCM\nde fin de chapitre" as UC8
+  }
+
+  package "Gamification & Profil" {
+    usecase "UC9 : Consulter le tableau de bord\n(avancement, streaks, badges)" as UC9
+    usecase "UC10 : Configurer les préférences\n(Mode sombre, taille police)" as UC10
+    usecase "UC11 : Synchroniser la progression\ndans le cloud" as UC11
+  }
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC4
+Student --> UC5
+Student --> UC7
+Student --> UC8
+Student --> UC9
+Student --> UC10
+
+UC1 ..> UC2 : <<include>>
+UC5 ..> UC4 : <<include>>
+UC5 <.. UC6 : <<extend>>\n[si durée > 3s]
+UC7 ..> UC5 : <<include>>
+UC7 ..> UC3 : <<extend>>\n[si tous les tests passent]
+UC8 ..> UC3 : <<extend>>\n[si score >= 70%]
+UC7 ..> UC9 : <<extend>>\n[mise à jour XP / badge / streak]
+UC9 ..> UC11 : <<extend>>\n[si réseau disponible]
+
+UC5 --> Chaquopy
+UC7 --> Chaquopy
+UC11 --> Cloud
+
+@enduml
