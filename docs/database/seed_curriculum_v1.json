@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "mod_variables",
+      "title": "Variables & Types",
+      "description": "Maîtrisez les types fondamentaux, l'affectation dynamique et les f-strings.",
+      "order_index": 1,
+      "icon_name": "data_object"
+    },
+    {
+      "id": "mod_control_flow",
+      "title": "Structures de Contrôle",
+      "description": "Conditions if/elif/else, boucles for/while et compréhension logique.",
+      "order_index": 2,
+      "icon_name": "alt_route"
+    },
+    {
+      "id": "mod_functions",
+      "title": "Fonctions & Portée",
+      "description": "Définir des fonctions réutilisables, paramètres par défaut et récursivité.",
+      "order_index": 3,
+      "icon_name": "functions"
+    },
+    {
+      "id": "mod_oop",
+      "title": "Programmation Orientée Objet",
+      "description": "Classes, constructeurs __init__, encapsulation et héritage en Python.",
+      "order_index": 4,
+      "icon_name": "category"
+    },
+    {
+      "id": "mod_data_manipulation",
+      "title": "Manipulation de Données",
+      "description": "Listes, dictionnaires, ensembles, slicing et compréhensions de listes.",
+      "order_index": 5,
+      "icon_name": "table_chart"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch_var_01",
+      "module_id": "mod_variables",
+      "title": "Premières variables et affichage",
+      "order_index": 1,
+      "estimated_minutes": 8,
+      "is_unlocked_by_default": true
+    },
+    {
+      "id": "ch_var_02",
+      "module_id": "mod_variables",
+      "title": "Chaînes de caractères et f-strings",
+      "order_index": 2,
+      "estimated_minutes": 10,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_ctrl_01",
+      "module_id": "mod_control_flow",
+      "title": "Conditions if / elif / else",
+      "order_index": 1,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_func_01",
+      "module_id": "mod_functions",
+      "title": "Créer et appeler une fonction",
+      "order_index": 1,
+      "estimated_minutes": 15,
+      "is_unlocked_by_default": false
+    }
+  ],
+  "sample_exercise": {
+    "id": "ex_func_reverse",
+    "chapter_id": "ch_func_01",
+    "title": "Inverser une chaîne",
+    "prompt": "Écrire une fonction `inverser_chaine(texte)` qui retourne la chaîne `texte` inversée sans utiliser `reversed()`.",
+    "starter_code": "def inverser_chaine(texte):\n    # Écris ton code ici\n    pass\n",
+    "solution_hint": "En Python, le slicing `texte[::-1]` permet d'inverser une chaîne en une seule ligne.",
+    "difficulty": "BEGINNER",
+    "xp_reward": 60,
+    "test_cases": [
+      {
+        "id": "tc_rev_1",
+        "description": "Inversion simple : 'python' -> 'nohtyp'",
+        "assertion_code": "assert inverser_chaine('python') == 'nohtyp'",
+        "is_hidden": false,
+        "order_index": 1
+      },
+      {
+        "id": "tc_rev_2",
+        "description": "Chaîne vide (test caché)",
+        "assertion_code": "assert inverser_chaine('') == ''",
+        "is_hidden": true,
+        "order_index": 2
+      },
+      {
+        "id": "tc_rev_3",
+        "description": "Palindrome et majuscules (test caché)",
+        "assertion_code": "assert inverser_chaine('ENSA') == 'ASNE'",
+        "is_hidden": true,
+        "order_index": 3
+      }
+    ]
+  },
+  "badges": [
+    {
+      "id": "badge_first_run",
+      "title": "Hello Python!",
+      "description": "Exécuter votre premier script Python hors-ligne.",
+      "icon_name": "terminal",
+      "criteria_code": "FIRST_EXECUTION"
+    },
+    {
+      "id": "badge_streak_7",
+      "title": "Semaine de Feu",
+      "description": "Maintenir une série de 7 jours consécutifs d'apprentissage.",
+      "icon_name": "local_fire_department",
+      "criteria_code": "STREAK_7_DAYS"
+    },
+    {
+      "id": "badge_func_master",
+      "title": "Architecte de Fonctions",
+      "description": "Valider tous les défis du module Fonctions.",
+      "icon_name": "functions",
+      "criteria_code": "MODULE_FUNCTIONS_COMPLETE"
+    }
+  ]
+}
