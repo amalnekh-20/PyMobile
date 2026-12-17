@@ -1,0 +1,138 @@
+@startuml PyMobile_Room_ERD
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "modules" as modules {
+  * id : TEXT <<PK>>
+  --
+  title : TEXT
+  description : TEXT
+  order_index : INTEGER
+  icon_name : TEXT
+}
+
+entity "chapters" as chapters {
+  * id : TEXT <<PK>>
+  --
+  * module_id : TEXT <<FK>>
+  title : TEXT
+  order_index : INTEGER
+  estimated_minutes : INTEGER
+  is_unlocked_by_default : INTEGER
+}
+
+entity "lessons" as lessons {
+  * id : TEXT <<PK>>
+  --
+  * chapter_id : TEXT <<FK>>
+  title : TEXT
+  markdown_content : TEXT
+  code_example : TEXT
+  order_index : INTEGER
+}
+
+entity "code_exercises" as exercises {
+  * id : TEXT <<PK>>
+  --
+  * chapter_id : TEXT <<FK>>
+  title : TEXT
+  prompt : TEXT
+  starter_code : TEXT
+  solution_hint : TEXT
+  difficulty : TEXT
+  xp_reward : INTEGER
+}
+
+entity "test_cases" as test_cases {
+  * id : TEXT <<PK>>
+  --
+  * exercise_id : TEXT <<FK>>
+  description : TEXT
+  assertion_code : TEXT
+  is_hidden : INTEGER
+  order_index : INTEGER
+}
+
+entity "quiz_questions" as quiz {
+  * id : TEXT <<PK>>
+  --
+  * chapter_id : TEXT <<FK>>
+  question_text : TEXT
+  options_json : TEXT
+  correct_option_index : INTEGER
+  explanation : TEXT
+  order_index : INTEGER
+}
+
+entity "user_profiles" as profile {
+  * id : TEXT <<PK>>
+  --
+  display_name : TEXT
+  email : TEXT
+  total_xp : INTEGER
+  current_streak : INTEGER
+  longest_streak : INTEGER
+  last_active_epoch_day : INTEGER
+  sync_status : TEXT
+  updated_at : INTEGER
+}
+
+entity "chapter_progress" as progress {
+  * user_id : TEXT <<PK, FK>>
+  * chapter_id : TEXT <<PK, FK>>
+  --
+  is_unlocked : INTEGER
+  lesson_read : INTEGER
+  exercise_passed : INTEGER
+  best_quiz_score : INTEGER
+  completed_at : INTEGER
+  sync_status : TEXT
+  updated_at : INTEGER
+}
+
+entity "exercise_attempts" as attempts {
+  * id : TEXT <<PK>>
+  --
+  * user_id : TEXT <<FK>>
+  * exercise_id : TEXT <<FK>>
+  submitted_code : TEXT
+  passed : INTEGER
+  passed_tests : INTEGER
+  total_tests : INTEGER
+  execution_time_ms : INTEGER
+  created_at : INTEGER
+  sync_status : TEXT
+}
+
+entity "badges" as badges {
+  * id : TEXT <<PK>>
+  --
+  title : TEXT
+  description : TEXT
+  icon_name : TEXT
+  criteria_code : TEXT
+}
+
+entity "user_badges" as user_badges {
+  * user_id : TEXT <<PK, FK>>
+  * badge_id : TEXT <<PK, FK>>
+  --
+  earned_at : INTEGER
+  sync_status : TEXT
+}
+
+modules ||--o{ chapters
+chapters ||--o{ lessons
+chapters ||--o{ exercises
+chapters ||--o{ quiz
+exercises ||--o{ test_cases
+
+profile ||--o{ progress
+chapters ||--o{ progress
+profile ||--o{ attempts
+exercises ||--o{ attempts
+profile ||--o{ user_badges
+badges ||--o{ user_badges
+
+@enduml

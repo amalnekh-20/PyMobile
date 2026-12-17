@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyMobile — Prototype Interactif (Sprint 1 Conception)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="showcase-layout">
+    <aside class="spec-panel">
+      <div class="brand-badge">ENSA Khouribga · GI3-TALIS · Sprint 1</div>
+      <h1>PyMobile UI/UX Prototype</h1>
+      <p class="subtitle">Maquette interactive Material Design 3 conforme au cahier des charges (Mode Clair/Sombre, Offline-First, Éditeur Python ergonomique).</p>
+
+      <div class="controls-card">
+        <h3>Contrôles de présentation</h3>
+        <div class="control-row">
+          <span>Thème Material 3</span>
+          <button id="themeToggle" class="pill-btn">🌙 Mode Sombre</button>
+        </div>
+        <div class="control-row">
+          <span>Statut réseau simulé</span>
+          <button id="offlineToggle" class="pill-btn active">✈️ Hors-ligne (Offline-First)</button>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <h3>Scénarios à tester</h3>
+        <ul class="scenario-list">
+          <li><button class="link-btn" data-nav="dashboard">1. Tableau de bord (Streak, XP, %)</button></li>
+          <li><button class="link-btn" data-nav="courses">2. Parcours progressif (5 Modules)</button></li>
+          <li><button class="link-btn" data-nav="lesson">3. Lecteur de cours + Exemple</button></li>
+          <li><button class="link-btn" data-nav="editor">4. Éditeur + Barre raccourcis + Tests cachés</button></li>
+          <li><button class="link-btn" data-nav="quiz">5. QCM fin de chapitre</button></li>
+          <li><button class="link-btn" data-nav="profile">6. Profil, Badges & DataStore</button></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="phone-stage">
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <span class="time">10:16</span>
+          <div class="speaker"></div>
+          <span id="statusIcons" class="status-icons">✈️ 🔋 94%</span>
+        </div>
+
+        <div id="screenContainer" class="screen-container">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <nav id="bottomNav" class="bottom-nav">
+          <button class="nav-item active" data-tab="dashboard">
+            <span class="nav-icon">🏠</span>
+            <span>Accueil</span>
+          </button>
+          <button class="nav-item" data-tab="courses">
+            <span class="nav-icon">📚</span>
+            <span>Parcours</span>
+          </button>
+          <button class="nav-item" data-tab="editor">
+            <span class="nav-icon">💻</span>
+            <span>Éditeur</span>
+          </button>
+          <button class="nav-item" data-tab="profile">
+            <span class="nav-icon">🏆</span>
+            <span>Profil</span>
+          </button>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
