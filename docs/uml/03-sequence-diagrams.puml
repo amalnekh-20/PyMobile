@@ -1,0 +1,45 @@
+@startuml PyMobile_Sequences
+skinparam shadowing false
+
+title Séquence 1 : Exécution de code Python & Gestion Timeout / Erreurs
+
+actor Apprenant
+participant "EditorScreen\n(Compose UI)" as UI
+participant "EditorViewModel" as VM
+participant "ExecutePythonCodeUseCase" as UC
+participant "ChaquopyPythonEngine\n(Dispatchers.Default)" as Engine
+participant "runner.py\n(sys.settrace)" as PyRunner
+participant "PythonErrorTranslator" as Translator
+
+Apprenant -> UI : Saisit code & appuie sur "Exécuter"
+UI -> VM : onRunClicked()
+VM -> UI : uiState = Loading (isRunning = true)
+VM -> UC : invoke(userCode)
+UC -> Engine : run(userCode, timeoutMs = 3000)
+
+activate Engine
+Engine -> PyRunner : exec_with_watchdog(userCode, max_sec = 3.0)
+activate PyRunner
+
+alt Exécution normale (< 3s, sans erreur)
+  PyRunner --> Engine : stdout="Bonjour Python!", stderr=""
+  Engine --> UC : ExecutionResult(isSuccess=true, stdout=...)
+else Erreur de syntaxe ou d'exécution
+  PyRunner --> Engine : stderr="IndentationError: expected an indented block (line 2)"
+  Engine -> Translator : translate(stderr)
+  Translator --> Engine : "Erreur d'indentation ligne 2 : décalez de 4 espaces."
+  Engine --> UC : ExecutionResult(isSuccess=false, stderrFriendly=...)
+else Boucle infinie (> 3s)
+  PyRunner -> PyRunner : sys.settrace détecte elapsed > 3.0s
+  PyRunner --> Engine : PyMobileTimeoutError
+  Engine --> UC : ExecutionResult(isTimeout=true, stderrFriendly="Temps dépassé (3s) : boucle infinie ?")
+end
+
+deactivate PyRunner
+deactivate Engine
+
+UC --> VM : ExecutionResult
+VM -> UI : uiState = Idle (isRunning=false, executionResult=...)
+UI -> Apprenant : Affiche console stdout / erreur pédagogique
+
+@enduml
