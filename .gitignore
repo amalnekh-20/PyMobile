@@ -1,0 +1,32 @@
+# Gradle & Android Studio
+*.iml
+.gradle/
+/local.properties
+/.idea/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+build/
+**/build/
+
+# Chaquopy
+.chaquopy/
+**/src/main/python/**/__pycache__/
+*.pyc
+
+# Keystores & Secrets
+*.jks
+*.keystore
+google-services.json
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
