@@ -46,7 +46,7 @@ interface ProgressDao {
     @Query(
         """SELECT b.*, ub.earned_at AS earned_at FROM badges b
            LEFT JOIN user_badges ub ON ub.badge_id = b.id AND ub.user_id = :userId
-           ORDER BY ub.earned_at IS NULL, ub.earned_at DESC, b.id""",
+           ORDER BY ub.earned_at IS NULL, ub.earned_at DESC, b.rowid""",
     )
     fun observeBadgesWithStatus(userId: String): Flow<List<BadgeWithEarnedTuple>>
 

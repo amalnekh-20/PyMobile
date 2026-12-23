@@ -3,8 +3,6 @@ package com.ensa.pymobile
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import com.chaquo.python.Python
-import com.chaquo.python.android.AndroidPlatform
 import com.ensa.pymobile.data.local.db.SeedLoader
 import com.ensa.pymobile.data.python.ChaquopyPythonEngine
 import com.ensa.pymobile.data.sync.SyncWorker
@@ -32,9 +30,8 @@ class PyMobileApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        if (!Python.isStarted()) Python.start(AndroidPlatform(this))
-        pythonEngine.warmUp()
         appScope.launch { seedLoader.ensureSeeded() }
+        pythonEngine.warmUp()
         if (syncRepository.isConfigured) SyncWorker.schedule(this)
     }
 }

@@ -1,6 +1,9 @@
 package com.ensa.pymobile.data.python
 
+import android.content.Context
 import com.chaquo.python.Python
+import com.chaquo.python.android.AndroidPlatform
+import dagger.hilt.android.qualifiers.ApplicationContext
 import com.ensa.pymobile.domain.model.ExecutionResult
 import com.ensa.pymobile.domain.model.TestCase
 import com.ensa.pymobile.domain.model.TestCaseOutcome
@@ -23,7 +26,9 @@ import javax.inject.Named
  * (Dispatchers.Default) ; on l'attend avec `withTimeoutOrNull`. Si Python ne rend pas la main
  * (appel C bloquant, cf. limite documentée dans runner.py), l'UI reçoit quand même un résultat Timeout.
  */
+@javax.inject.Singleton
 class ChaquopyPythonEngine @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val errorTranslator: PythonErrorTranslator,
     @Named("python") private val dispatcher: CoroutineDispatcher,
 ) : PythonExecutionEngine {
@@ -76,7 +81,13 @@ class ChaquopyPythonEngine @Inject constructor(
         return withTimeoutOrNull(timeoutMs + WATCHDOG_MARGIN_MS) { deferred.await() }
     }
 
-    private fun runner() = Python.getInstance().getModule("runner")
+    private fun runner(): com.chaquo.python.PyObject {
+        synchronized(this) {
+            // Démarrage paresseux hors MainThread (évite de bloquer le lancement de l'app).
+            if (!Python.isStarted()) Python.start(AndroidPlatform(context))
+        }
+        return Python.getInstance().getModule("runner")
+    }
 
     private fun timeoutResult(elapsed: Long) = ExecutionResult(
         stdout = "",
