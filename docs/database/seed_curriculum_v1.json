@@ -55,10 +55,42 @@
       "is_unlocked_by_default": false
     },
     {
+      "id": "ch_var_03",
+      "module_id": "mod_variables",
+      "title": "Nombres et opérations",
+      "order_index": 3,
+      "estimated_minutes": 10,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_var_04",
+      "module_id": "mod_variables",
+      "title": "Conversion de types",
+      "order_index": 4,
+      "estimated_minutes": 8,
+      "is_unlocked_by_default": false
+    },
+    {
       "id": "ch_ctrl_01",
       "module_id": "mod_control_flow",
       "title": "Conditions if / elif / else",
       "order_index": 1,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_ctrl_02",
+      "module_id": "mod_control_flow",
+      "title": "Boucle for et range",
+      "order_index": 2,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_ctrl_03",
+      "module_id": "mod_control_flow",
+      "title": "Boucle while et break",
+      "order_index": 3,
       "estimated_minutes": 12,
       "is_unlocked_by_default": false
     },
@@ -69,6 +101,232 @@
       "order_index": 1,
       "estimated_minutes": 15,
       "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_func_02",
+      "module_id": "mod_functions",
+      "title": "Paramètres et valeurs par défaut",
+      "order_index": 2,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_func_03",
+      "module_id": "mod_functions",
+      "title": "Portée des variables",
+      "order_index": 3,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_func_04",
+      "module_id": "mod_functions",
+      "title": "Fonctions récursives",
+      "order_index": 4,
+      "estimated_minutes": 15,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_oop_01",
+      "module_id": "mod_oop",
+      "title": "Classes et objets",
+      "order_index": 1,
+      "estimated_minutes": 15,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_oop_02",
+      "module_id": "mod_oop",
+      "title": "Méthodes et encapsulation",
+      "order_index": 2,
+      "estimated_minutes": 15,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_oop_03",
+      "module_id": "mod_oop",
+      "title": "Héritage",
+      "order_index": 3,
+      "estimated_minutes": 15,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_data_01",
+      "module_id": "mod_data_manipulation",
+      "title": "Listes et slicing",
+      "order_index": 1,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_data_02",
+      "module_id": "mod_data_manipulation",
+      "title": "Dictionnaires",
+      "order_index": 2,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_data_03",
+      "module_id": "mod_data_manipulation",
+      "title": "Ensembles et tuples",
+      "order_index": 3,
+      "estimated_minutes": 10,
+      "is_unlocked_by_default": false
+    },
+    {
+      "id": "ch_data_04",
+      "module_id": "mod_data_manipulation",
+      "title": "Compréhensions de listes",
+      "order_index": 4,
+      "estimated_minutes": 12,
+      "is_unlocked_by_default": false
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les_var_01",
+      "chapter_id": "ch_var_01",
+      "title": "Premières variables et affichage",
+      "markdown_content": "# Ta première variable\n\nUne **variable** est une étiquette qui pointe vers une valeur. En Python, on la crée simplement avec le signe `=` : pas besoin de déclarer son type.\n\n```python\nnom = \"Amal\"\nage = 20\nprint(nom)\nprint(age)\n```\n\nLa fonction `print()` affiche une valeur dans la console. On peut lui donner plusieurs valeurs séparées par des virgules :\n\n```python\nprint(\"Nom :\", nom, \"- Âge :\", age)\n```\n\n> 💡 **Astuce Python :** un nom de variable commence par une lettre ou `_`, ne contient pas d'espace et respecte la casse (`Age` et `age` sont deux variables différentes).\n\n## Réaffecter une variable\n\nUne variable peut changer de valeur à tout moment :\n\n- `score = 10` crée la variable ;\n- `score = score + 5` la remplace par `15`.\n\n```text\nNom : Amal - Âge : 20\n```\n",
+      "code_example": "nom = \"Amal\"\nage = 20\nprint(\"Nom :\", nom, \"- Âge :\", age)\nage = age + 1\nprint(\"L'année prochaine :\", age)\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_var_02",
+      "chapter_id": "ch_var_02",
+      "title": "Chaînes de caractères et f-strings",
+      "markdown_content": "# Les chaînes de caractères\n\nUne **chaîne** (`str`) est un texte entre guillemets simples `'...'` ou doubles `\"...\"`.\n\n```python\nprenom = \"Yassine\"\nprint(len(prenom))      # nombre de caractères\nprint(prenom.upper())   # en majuscules\n```\n\n## Concaténation\n\nL'opérateur `+` colle deux chaînes : `\"Bon\" + \"jour\"` donne `\"Bonjour\"`.\n\n## Les f-strings\n\nUne **f-string** commence par `f` et insère des variables entre accolades `{}` :\n\n```python\nnom = \"Amal\"\nage = 20\nprint(f\"{nom} a {age} ans\")\n```\n\n> 💡 **Astuce Python :** avec une f-string, inutile de convertir les nombres en texte, Python le fait pour toi.\n\n```text\n7\nYASSINE\nAmal a 20 ans\n```\n",
+      "code_example": "nom = \"Amal\"\nage = 20\nprint(f\"{nom} a {age} ans\")\nprint(nom.upper(), len(nom))\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_var_03",
+      "chapter_id": "ch_var_03",
+      "title": "Nombres et opérations",
+      "markdown_content": "# Les nombres en Python\n\nPython distingue les **entiers** (`int`, ex. `42`) et les **décimaux** (`float`, ex. `3.14`).\n\nLes opérateurs :\n\n- `+` `-` `*` : addition, soustraction, multiplication\n- `/` : division décimale (`7 / 2` donne `3.5`)\n- `//` : division entière (`7 // 2` donne `3`)\n- `%` : reste de la division (`7 % 2` donne `1`)\n- `**` : puissance (`2 ** 3` donne `8`)\n\n```python\nprix = 120\nquantite = 3\ntotal = prix * quantite\nprint(total)\nprint(total / 4)\n```\n\n> 💡 **Astuce Python :** `n % 2 == 0` est la façon classique de tester si un nombre est pair.\n\n```text\n360\n90.0\n```\n",
+      "code_example": "a = 17\nb = 5\nprint(a / b, a // b, a % b, a ** 2)\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_var_04",
+      "chapter_id": "ch_var_04",
+      "title": "Conversion de types",
+      "markdown_content": "# Convertir les types\n\nChaque valeur a un **type**, visible avec `type()` :\n\n```python\nprint(type(42))      # <class 'int'>\nprint(type(\"42\"))    # <class 'str'>\n```\n\nOn convertit avec `int()`, `float()` et `str()` :\n\n```python\ntexte = \"21\"\nnombre = int(texte)\nprint(nombre * 2)          # 42\nprint(\"Score : \" + str(nombre))\n```\n\n> 💡 **Astuce Python :** `\"3\" + 4` provoque une `TypeError` : on ne peut pas additionner du texte et un nombre. Convertis d'abord !\n\n## Les booléens\n\nLe type `bool` n'a que deux valeurs : `True` et `False`. Une comparaison (`5 > 3`) produit un booléen.\n\n```text\n42\nScore : 21\n```\n",
+      "code_example": "texte = \"21\"\nnombre = int(texte)\nprint(nombre * 2)\nprint(type(nombre), type(texte))\nprint(5 > 3)\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_ctrl_01",
+      "chapter_id": "ch_ctrl_01",
+      "title": "Conditions if / elif / else",
+      "markdown_content": "# Prendre des décisions\n\nL'instruction `if` exécute un bloc **seulement si** une condition est vraie. Le bloc est **indenté de 4 espaces** et la ligne se termine par `:`.\n\n```python\nnote = 14\nif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")\n```\n\n## Plusieurs cas avec elif\n\n```python\nif note >= 16:\n    print(\"Très bien\")\nelif note >= 12:\n    print(\"Bien\")\nelse:\n    print(\"Continue tes efforts\")\n```\n\nLes opérateurs de comparaison : `==`, `!=`, `<`, `<=`, `>`, `>=`. On combine avec `and`, `or`, `not`.\n\n> 💡 **Astuce Python :** n'oublie jamais les deux-points `:` à la fin de `if`, `elif` et `else`.\n\n```text\nAdmis\nBien\n```\n",
+      "code_example": "note = 14\nif note >= 16:\n    print(\"Très bien\")\nelif note >= 12:\n    print(\"Bien\")\nelse:\n    print(\"Continue tes efforts\")\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_ctrl_02",
+      "chapter_id": "ch_ctrl_02",
+      "title": "Boucle for et range",
+      "markdown_content": "# Répéter avec for\n\nLa boucle `for` parcourt une séquence élément par élément :\n\n```python\nfor fruit in [\"pomme\", \"datte\", \"figue\"]:\n    print(fruit)\n```\n\n## La fonction range\n\n`range(n)` produit les entiers de `0` à `n - 1`. `range(debut, fin)` va de `debut` à `fin - 1`.\n\n```python\ntotal = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)   # 1 + 2 + 3 + 4 + 5\n```\n\n> 💡 **Astuce Python :** `range(1, 6)` s'arrête **avant** 6. C'est une source d'erreur très fréquente !\n\n```text\n15\n```\n",
+      "code_example": "for i in range(1, 6):\n    print(i, \"x 3 =\", i * 3)\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_ctrl_03",
+      "chapter_id": "ch_ctrl_03",
+      "title": "Boucle while et break",
+      "markdown_content": "# Répéter tant que…\n\nLa boucle `while` répète un bloc **tant que** la condition est vraie :\n\n```python\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Décollage !\")\n```\n\n> 💡 **Astuce Python :** si la condition reste toujours vraie, la boucle est **infinie**. PyMobile l'arrête au bout de 3 secondes, mais pense toujours à faire évoluer la variable testée.\n\n## Sortir avec break\n\n`break` quitte la boucle immédiatement, `continue` passe au tour suivant :\n\n```python\nfor i in range(10):\n    if i == 4:\n        break\n    print(i)\n```\n\n```text\n3\n2\n1\nDécollage !\n```\n",
+      "code_example": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Décollage !\")\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_func_01",
+      "chapter_id": "ch_func_01",
+      "title": "Créer et appeler une fonction",
+      "markdown_content": "# Les fonctions\n\nUne **fonction** regroupe des instructions réutilisables. On la définit avec `def`, un nom, des paramètres entre parenthèses et `:`.\n\n```python\ndef carre(x):\n    return x * x\n\nprint(carre(4))\nprint(carre(9))\n```\n\n- `return` renvoie le résultat à l'appelant ;\n- sans `return`, la fonction renvoie `None`.\n\n> 💡 **Astuce Python :** une fonction doit être **définie avant** d'être appelée, sinon Python lève une `NameError`.\n\n## Le slicing des chaînes\n\n`texte[::-1]` parcourt une chaîne à l'envers : pratique pour le défi de ce chapitre !\n\n```text\n16\n81\n```\n",
+      "code_example": "def carre(x):\n    return x * x\n\nprint(carre(4))\nprint(\"python\"[::-1])\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_func_02",
+      "chapter_id": "ch_func_02",
+      "title": "Paramètres et valeurs par défaut",
+      "markdown_content": "# Donner une valeur par défaut à un paramètre\n\nUn paramètre peut recevoir une **valeur par défaut**. Si on n'envoie rien à l'appel, Python utilise cette valeur automatiquement.\n\n```python\ndef saluer(nom, message=\"Bonjour\"):\n    print(f\"{message}, {nom} !\")\n\nsaluer(\"Amal\")\nsaluer(\"Yassine\", \"Salam\")\n```\n\n> 💡 **Astuce Python :** les paramètres avec valeur par défaut se placent toujours **après** les paramètres obligatoires.\n\nRésultat affiché :\n\n```text\nBonjour, Amal !\nSalam, Yassine !\n```\n\n## Arguments nommés\n\nOn peut préciser le nom du paramètre à l'appel : `saluer(message=\"Hey\", nom=\"Sara\")`.\n",
+      "code_example": "def saluer(nom, message=\"Bonjour\"):\n    print(f\"{message}, {nom} !\")\n\nsaluer(\"Amal\")\nsaluer(\"Yassine\", \"Salam\")\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_func_03",
+      "chapter_id": "ch_func_03",
+      "title": "Portée des variables",
+      "markdown_content": "# La portée des variables\n\nUne variable créée **dans** une fonction est **locale** : elle n'existe que pendant l'exécution de la fonction.\n\n```python\ndef calcul():\n    resultat = 42\n    return resultat\n\nprint(calcul())\n# print(resultat)  -> NameError : resultat n'existe pas ici\n```\n\nUne variable définie en dehors de toute fonction est **globale** : on peut la lire depuis une fonction.\n\n```python\ntaux = 0.2\n\ndef tva(prix):\n    return prix * taux\n\nprint(tva(100))\n```\n\n> 💡 **Astuce Python :** préfère passer les valeurs en paramètres plutôt que modifier des variables globales. Ton code sera plus clair et plus facile à tester.\n\n```text\n42\n20.0\n```\n",
+      "code_example": "taux = 0.2\n\ndef tva(prix):\n    montant = prix * taux\n    return montant\n\nprint(tva(100))\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_func_04",
+      "chapter_id": "ch_func_04",
+      "title": "Fonctions récursives",
+      "markdown_content": "# La récursivité\n\nUne fonction **récursive** s'appelle elle-même. Elle a toujours besoin d'un **cas de base** pour s'arrêter.\n\n```python\ndef factorielle(n):\n    if n <= 1:          # cas de base\n        return 1\n    return n * factorielle(n - 1)\n\nprint(factorielle(5))\n```\n\nPour `factorielle(5)` : 5 × 4 × 3 × 2 × 1 = 120.\n\n> 💡 **Astuce Python :** sans cas de base, la fonction s'appelle à l'infini et Python lève une `RecursionError`.\n\n```text\n120\n```\n",
+      "code_example": "def factorielle(n):\n    if n <= 1:\n        return 1\n    return n * factorielle(n - 1)\n\nfor i in range(1, 6):\n    print(i, factorielle(i))\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_oop_01",
+      "chapter_id": "ch_oop_01",
+      "title": "Classes et objets",
+      "markdown_content": "# Classes et objets\n\nUne **classe** est un plan de construction ; un **objet** est un exemplaire créé à partir de ce plan.\n\n```python\nclass Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def aboyer(self):\n        return f\"{self.nom} : Wouf !\"\n\nrex = Chien(\"Rex\")\nprint(rex.aboyer())\n```\n\n- `__init__` est le **constructeur** : il s'exécute à la création de l'objet ;\n- `self` représente l'objet lui-même ;\n- `self.nom` est un **attribut**.\n\n> 💡 **Astuce Python :** n'oublie pas `self` comme premier paramètre de chaque méthode.\n\n```text\nRex : Wouf !\n```\n",
+      "code_example": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def aboyer(self):\n        return f\"{self.nom} : Wouf !\"\n\nrex = Chien(\"Rex\")\nprint(rex.aboyer())\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_oop_02",
+      "chapter_id": "ch_oop_02",
+      "title": "Méthodes et encapsulation",
+      "markdown_content": "# Méthodes et encapsulation\n\nLes **méthodes** modifient l'état d'un objet de façon contrôlée.\n\n```python\nclass Compte:\n    def __init__(self, titulaire):\n        self.titulaire = titulaire\n        self._solde = 0          # attribut « protégé »\n\n    def deposer(self, montant):\n        if montant > 0:\n            self._solde += montant\n\n    def solde(self):\n        return self._solde\n\nc = Compte(\"Amal\")\nc.deposer(100)\nprint(c.solde())\n```\n\n> 💡 **Astuce Python :** par convention, un attribut qui commence par `_` ne doit pas être modifié directement depuis l'extérieur : c'est l'**encapsulation**.\n\n```text\n100\n```\n",
+      "code_example": "class Compte:\n    def __init__(self, titulaire):\n        self.titulaire = titulaire\n        self._solde = 0\n\n    def deposer(self, montant):\n        if montant > 0:\n            self._solde += montant\n\nc = Compte(\"Amal\")\nc.deposer(100)\nc.deposer(-50)\nprint(c._solde)\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_oop_03",
+      "chapter_id": "ch_oop_03",
+      "title": "Héritage",
+      "markdown_content": "# L'héritage\n\nUne classe **enfant** hérite des attributs et méthodes d'une classe **parent**. Elle peut aussi les **redéfinir**.\n\n```python\nclass Animal:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def parler(self):\n        return \"...\"\n\nclass Chat(Animal):\n    def parler(self):\n        return f\"{self.nom} : Miaou\"\n\nprint(Chat(\"Mimi\").parler())\n```\n\n`super()` permet d'appeler la méthode du parent, par exemple `super().__init__(nom)`.\n\n> 💡 **Astuce Python :** `isinstance(objet, Animal)` est vrai aussi pour un objet `Chat`, puisqu'un chat **est un** animal.\n\n```text\nMimi : Miaou\n```\n",
+      "code_example": "class Animal:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def parler(self):\n        return \"...\"\n\nclass Chat(Animal):\n    def parler(self):\n        return f\"{self.nom} : Miaou\"\n\nfor a in [Animal(\"Bête\"), Chat(\"Mimi\")]:\n    print(a.parler())\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_data_01",
+      "chapter_id": "ch_data_01",
+      "title": "Listes et slicing",
+      "markdown_content": "# Les listes\n\nUne **liste** est une collection ordonnée et modifiable, écrite entre crochets :\n\n```python\nnotes = [12, 15, 9, 18]\nprint(notes[0])       # premier élément\nprint(notes[-1])      # dernier élément\nnotes.append(14)      # ajout à la fin\nprint(len(notes))\n```\n\n## Le slicing\n\n`liste[debut:fin]` extrait une sous-liste (la fin est exclue) :\n\n- `notes[1:3]` donne `[15, 9]` ;\n- `notes[:2]` donne les deux premiers ;\n- `notes[::-1]` inverse la liste.\n\n> 💡 **Astuce Python :** accéder à un indice qui n'existe pas (`notes[10]`) provoque une `IndexError`.\n\n```text\n12\n18\n5\n```\n",
+      "code_example": "notes = [12, 15, 9, 18]\nnotes.append(14)\nprint(notes[1:3], notes[-1], len(notes))\nprint(max(notes), min(notes), sum(notes))\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_data_02",
+      "chapter_id": "ch_data_02",
+      "title": "Dictionnaires",
+      "markdown_content": "# Les dictionnaires\n\nUn **dictionnaire** associe des **clés** à des **valeurs** :\n\n```python\netudiant = {\"nom\": \"Amal\", \"age\": 20}\nprint(etudiant[\"nom\"])\netudiant[\"ville\"] = \"Khouribga\"   # ajout d'une clé\nfor cle, valeur in etudiant.items():\n    print(cle, \"->\", valeur)\n```\n\n- `d.get(\"cle\", defaut)` lit une valeur sans erreur si la clé manque ;\n- `\"nom\" in d` teste si une clé existe.\n\n> 💡 **Astuce Python :** lire une clé absente avec `d[\"x\"]` provoque une `KeyError`. Utilise `get()` en cas de doute.\n\n```text\nAmal\nnom -> Amal\nage -> 20\nville -> Khouribga\n```\n",
+      "code_example": "etudiant = {\"nom\": \"Amal\", \"age\": 20}\netudiant[\"ville\"] = \"Khouribga\"\nfor cle, valeur in etudiant.items():\n    print(cle, \"->\", valeur)\nprint(etudiant.get(\"email\", \"non renseigné\"))\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_data_03",
+      "chapter_id": "ch_data_03",
+      "title": "Ensembles et tuples",
+      "markdown_content": "# Ensembles et tuples\n\nUn **ensemble** (`set`) contient des éléments **uniques**, sans ordre :\n\n```python\nvilles = {\"Rabat\", \"Fès\", \"Rabat\"}\nprint(len(villes))          # 2 : les doublons disparaissent\nprint(\"Fès\" in villes)\n```\n\nLes opérations : `a | b` (union), `a & b` (intersection), `a - b` (différence).\n\nUn **tuple** est une séquence **non modifiable**, écrite entre parenthèses :\n\n```python\npoint = (3, 4)\nx, y = point     # décomposition\nprint(x + y)\n```\n\n> 💡 **Astuce Python :** `set(liste)` est la façon la plus rapide de supprimer les doublons d'une liste.\n\n```text\n2\nTrue\n7\n```\n",
+      "code_example": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a | b, a & b, a - b)\npoint = (3, 4)\nx, y = point\nprint(x, y)\n",
+      "order_index": 1
+    },
+    {
+      "id": "les_data_04",
+      "chapter_id": "ch_data_04",
+      "title": "Compréhensions de listes",
+      "markdown_content": "# Les compréhensions de listes\n\nUne **compréhension** crée une liste en une seule ligne :\n\n```python\ncarres = [x * x for x in range(1, 6)]\nprint(carres)\n```\n\nOn peut ajouter un **filtre** avec `if` :\n\n```python\npairs = [x for x in range(10) if x % 2 == 0]\nprint(pairs)\n```\n\nCela remplace la boucle classique :\n\n```python\npairs = []\nfor x in range(10):\n    if x % 2 == 0:\n        pairs.append(x)\n```\n\n> 💡 **Astuce Python :** garde tes compréhensions courtes et lisibles ; si elles deviennent trop longues, reviens à une boucle `for`.\n\n```text\n[1, 4, 9, 16, 25]\n[0, 2, 4, 6, 8]\n```\n",
+      "code_example": "carres = [x * x for x in range(1, 6)]\npairs = [x for x in range(10) if x % 2 == 0]\nprint(carres)\nprint(pairs)\n",
+      "order_index": 1
     }
   ],
   "sample_exercise": {
@@ -104,6 +362,1397 @@
       }
     ]
   },
+  "exercises": [
+    {
+      "id": "ex_var_first",
+      "chapter_id": "ch_var_01",
+      "title": "Créer des variables",
+      "prompt": "Crée une variable `ville` contenant la chaîne `\"Khouribga\"` et une variable `annee` contenant l'entier `2026`.",
+      "starter_code": "# Crée tes variables ici\n",
+      "solution_hint": "Utilise le signe `=` : `ville = \"Khouribga\"`. Attention aux guillemets pour le texte !",
+      "difficulty": "BEGINNER",
+      "xp_reward": 40,
+      "test_cases": [
+        {
+          "id": "tc_var_first_1",
+          "description": "ville vaut 'Khouribga'",
+          "assertion_code": "assert ville == 'Khouribga'",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_var_first_2",
+          "description": "annee vaut 2026",
+          "assertion_code": "assert annee == 2026",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_var_first_3",
+          "description": "annee est un entier (int)",
+          "assertion_code": "assert isinstance(annee, int)",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_var_fstring",
+      "chapter_id": "ch_var_02",
+      "title": "Message de bienvenue",
+      "prompt": "Écris une fonction `bienvenue(nom)` qui retourne la chaîne `\"Bienvenue, <nom> !\"` en utilisant une f-string.",
+      "starter_code": "def bienvenue(nom):\n    # Retourne le message ici\n    pass\n",
+      "solution_hint": "Utilise `return f\"Bienvenue, {nom} !\"`.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 50,
+      "test_cases": [
+        {
+          "id": "tc_var_fstring_1",
+          "description": "bienvenue('Amal') -> 'Bienvenue, Amal !'",
+          "assertion_code": "assert bienvenue('Amal') == 'Bienvenue, Amal !'",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_var_fstring_2",
+          "description": "Autre prénom (test caché)",
+          "assertion_code": "assert bienvenue('Sara') == 'Bienvenue, Sara !'",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_var_fstring_3",
+          "description": "Retourne bien une chaîne (test caché)",
+          "assertion_code": "assert isinstance(bienvenue('x'), str)",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_var_moyenne",
+      "chapter_id": "ch_var_03",
+      "title": "Calculer une moyenne",
+      "prompt": "Écris une fonction `moyenne(a, b, c)` qui retourne la moyenne des trois nombres.",
+      "starter_code": "def moyenne(a, b, c):\n    pass\n",
+      "solution_hint": "Additionne les trois nombres puis divise par 3 avec `/`.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 50,
+      "test_cases": [
+        {
+          "id": "tc_var_moyenne_1",
+          "description": "moyenne(10, 12, 14) -> 12",
+          "assertion_code": "assert moyenne(10, 12, 14) == 12",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_var_moyenne_2",
+          "description": "Moyenne décimale (test caché)",
+          "assertion_code": "assert abs(moyenne(1, 2, 2) - 5/3) < 1e-9",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_var_moyenne_3",
+          "description": "Nombres négatifs (test caché)",
+          "assertion_code": "assert moyenne(-3, 0, 3) == 0",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_var_convert",
+      "chapter_id": "ch_var_04",
+      "title": "Additionner deux textes",
+      "prompt": "Écris une fonction `somme_textes(a, b)` qui reçoit deux chaînes contenant des entiers (ex. `\"3\"`, `\"4\"`) et retourne leur somme sous forme d'entier.",
+      "starter_code": "def somme_textes(a, b):\n    pass\n",
+      "solution_hint": "Convertis chaque chaîne avec `int()` avant de les additionner.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 50,
+      "test_cases": [
+        {
+          "id": "tc_var_convert_1",
+          "description": "somme_textes('3', '4') -> 7",
+          "assertion_code": "assert somme_textes('3', '4') == 7",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_var_convert_2",
+          "description": "Grands nombres (test caché)",
+          "assertion_code": "assert somme_textes('100', '250') == 350",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_var_convert_3",
+          "description": "Le résultat est un int (test caché)",
+          "assertion_code": "assert isinstance(somme_textes('1', '1'), int)",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_ctrl_signe",
+      "chapter_id": "ch_ctrl_01",
+      "title": "Signe d'un nombre",
+      "prompt": "Écris une fonction `signe(n)` qui retourne `\"positif\"`, `\"négatif\"` ou `\"nul\"` selon la valeur de `n`.",
+      "starter_code": "def signe(n):\n    pass\n",
+      "solution_hint": "Utilise `if n > 0:`, puis `elif n < 0:`, puis `else:`.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 50,
+      "test_cases": [
+        {
+          "id": "tc_ctrl_signe_1",
+          "description": "signe(5) -> 'positif'",
+          "assertion_code": "assert signe(5) == 'positif'",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_ctrl_signe_2",
+          "description": "Nombre négatif (test caché)",
+          "assertion_code": "assert signe(-3) == 'négatif'",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_ctrl_signe_3",
+          "description": "Zéro (test caché)",
+          "assertion_code": "assert signe(0) == 'nul'",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_ctrl_somme",
+      "chapter_id": "ch_ctrl_02",
+      "title": "Somme des entiers",
+      "prompt": "Écris une fonction `somme_jusqua(n)` qui retourne la somme des entiers de 1 à `n` (inclus) en utilisant une boucle `for`.",
+      "starter_code": "def somme_jusqua(n):\n    total = 0\n    # Boucle ici\n    return total\n",
+      "solution_hint": "Parcours `range(1, n + 1)` et ajoute chaque valeur à `total`.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 60,
+      "test_cases": [
+        {
+          "id": "tc_ctrl_somme_1",
+          "description": "somme_jusqua(5) -> 15",
+          "assertion_code": "assert somme_jusqua(5) == 15",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_ctrl_somme_2",
+          "description": "n = 1 (test caché)",
+          "assertion_code": "assert somme_jusqua(1) == 1",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_ctrl_somme_3",
+          "description": "n = 100 (test caché)",
+          "assertion_code": "assert somme_jusqua(100) == 5050",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_ctrl_chiffres",
+      "chapter_id": "ch_ctrl_03",
+      "title": "Compter les chiffres",
+      "prompt": "Écris une fonction `nb_chiffres(n)` qui retourne le nombre de chiffres d'un entier positif `n` en utilisant une boucle `while` (divisions successives par 10).",
+      "starter_code": "def nb_chiffres(n):\n    compteur = 1\n    # Boucle while ici\n    return compteur\n",
+      "solution_hint": "Tant que `n >= 10`, fais `n = n // 10` et ajoute 1 au compteur.",
+      "difficulty": "INTERMEDIATE",
+      "xp_reward": 70,
+      "test_cases": [
+        {
+          "id": "tc_ctrl_chiffres_1",
+          "description": "nb_chiffres(1234) -> 4",
+          "assertion_code": "assert nb_chiffres(1234) == 4",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_ctrl_chiffres_2",
+          "description": "Un seul chiffre (test caché)",
+          "assertion_code": "assert nb_chiffres(7) == 1",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_ctrl_chiffres_3",
+          "description": "Zéro compte pour 1 chiffre (test caché)",
+          "assertion_code": "assert nb_chiffres(0) == 1",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_func_puissance",
+      "chapter_id": "ch_func_02",
+      "title": "Puissance par défaut",
+      "prompt": "Écris une fonction `puissance(x, n=2)` qui retourne `x` élevé à la puissance `n`. Sans `n`, elle calcule le carré.",
+      "starter_code": "def puissance(x, n=2):\n    pass\n",
+      "solution_hint": "Utilise l'opérateur `**` : `return x ** n`.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 60,
+      "test_cases": [
+        {
+          "id": "tc_func_puissance_1",
+          "description": "puissance(3) -> 9",
+          "assertion_code": "assert puissance(3) == 9",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_func_puissance_2",
+          "description": "puissance(2, 10) -> 1024 (test caché)",
+          "assertion_code": "assert puissance(2, 10) == 1024",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_func_puissance_3",
+          "description": "Argument nommé (test caché)",
+          "assertion_code": "assert puissance(n=3, x=2) == 8",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_func_compteur",
+      "chapter_id": "ch_func_03",
+      "title": "Fonction pure",
+      "prompt": "Écris une fonction `ajouter_bonus(score, bonus=10)` qui retourne le nouveau score **sans utiliser de variable globale**.",
+      "starter_code": "def ajouter_bonus(score, bonus=10):\n    pass\n",
+      "solution_hint": "Il suffit de `return score + bonus`.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 50,
+      "test_cases": [
+        {
+          "id": "tc_func_compteur_1",
+          "description": "ajouter_bonus(50) -> 60",
+          "assertion_code": "assert ajouter_bonus(50) == 60",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_func_compteur_2",
+          "description": "Bonus personnalisé (test caché)",
+          "assertion_code": "assert ajouter_bonus(5, 3) == 8",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_func_compteur_3",
+          "description": "Appels indépendants (test caché)",
+          "assertion_code": "assert ajouter_bonus(0) == 10 and ajouter_bonus(0) == 10",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_func_fibo",
+      "chapter_id": "ch_func_04",
+      "title": "Suite de Fibonacci",
+      "prompt": "Écris une fonction récursive `fibo(n)` qui retourne le n-ième terme de Fibonacci, avec `fibo(0) = 0` et `fibo(1) = 1`.",
+      "starter_code": "def fibo(n):\n    pass\n",
+      "solution_hint": "Cas de base : si `n < 2`, retourne `n`. Sinon retourne `fibo(n - 1) + fibo(n - 2)`.",
+      "difficulty": "INTERMEDIATE",
+      "xp_reward": 80,
+      "test_cases": [
+        {
+          "id": "tc_func_fibo_1",
+          "description": "fibo(6) -> 8",
+          "assertion_code": "assert fibo(6) == 8",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_func_fibo_2",
+          "description": "Cas de base (test caché)",
+          "assertion_code": "assert fibo(0) == 0 and fibo(1) == 1",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_func_fibo_3",
+          "description": "fibo(10) -> 55 (test caché)",
+          "assertion_code": "assert fibo(10) == 55",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_oop_rectangle",
+      "chapter_id": "ch_oop_01",
+      "title": "La classe Rectangle",
+      "prompt": "Crée une classe `Rectangle` dont le constructeur reçoit `largeur` et `hauteur`, avec une méthode `aire()` qui retourne la surface.",
+      "starter_code": "class Rectangle:\n    def __init__(self, largeur, hauteur):\n        pass\n\n    def aire(self):\n        pass\n",
+      "solution_hint": "Stocke les valeurs dans `self.largeur` et `self.hauteur`, puis `return self.largeur * self.hauteur`.",
+      "difficulty": "INTERMEDIATE",
+      "xp_reward": 80,
+      "test_cases": [
+        {
+          "id": "tc_oop_rectangle_1",
+          "description": "Rectangle(3, 4).aire() -> 12",
+          "assertion_code": "assert Rectangle(3, 4).aire() == 12",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_oop_rectangle_2",
+          "description": "Attributs enregistrés (test caché)",
+          "assertion_code": "r = Rectangle(2, 5)\nassert r.largeur == 2 and r.hauteur == 5",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_oop_rectangle_3",
+          "description": "Carré 10 x 10 (test caché)",
+          "assertion_code": "assert Rectangle(10, 10).aire() == 100",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_oop_compteur",
+      "chapter_id": "ch_oop_02",
+      "title": "Un compteur",
+      "prompt": "Crée une classe `Compteur` qui démarre à 0, avec une méthode `incrementer()` qui ajoute 1 et une méthode `valeur()` qui retourne la valeur actuelle.",
+      "starter_code": "class Compteur:\n    def __init__(self):\n        pass\n\n    def incrementer(self):\n        pass\n\n    def valeur(self):\n        pass\n",
+      "solution_hint": "Initialise `self._valeur = 0` dans le constructeur, puis `self._valeur += 1` dans `incrementer`.",
+      "difficulty": "INTERMEDIATE",
+      "xp_reward": 80,
+      "test_cases": [
+        {
+          "id": "tc_oop_compteur_1",
+          "description": "Nouveau compteur à 0",
+          "assertion_code": "assert Compteur().valeur() == 0",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_oop_compteur_2",
+          "description": "Trois incréments (test caché)",
+          "assertion_code": "c = Compteur()\nc.incrementer(); c.incrementer(); c.incrementer()\nassert c.valeur() == 3",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_oop_compteur_3",
+          "description": "Compteurs indépendants (test caché)",
+          "assertion_code": "a = Compteur(); b = Compteur()\na.incrementer()\nassert a.valeur() == 1 and b.valeur() == 0",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_oop_heritage",
+      "chapter_id": "ch_oop_03",
+      "title": "Formes géométriques",
+      "prompt": "Une classe `Forme` est fournie. Crée une classe `Carre` qui hérite de `Forme`, reçoit `cote` dans son constructeur, et redéfinit `aire()`.",
+      "starter_code": "class Forme:\n    def aire(self):\n        return 0\n\n\nclass Carre(Forme):\n    def __init__(self, cote):\n        pass\n\n    def aire(self):\n        pass\n",
+      "solution_hint": "Dans `Carre`, stocke `self.cote = cote` et retourne `self.cote ** 2`.",
+      "difficulty": "ADVANCED",
+      "xp_reward": 100,
+      "test_cases": [
+        {
+          "id": "tc_oop_heritage_1",
+          "description": "Carre(4).aire() -> 16",
+          "assertion_code": "assert Carre(4).aire() == 16",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_oop_heritage_2",
+          "description": "Carre hérite de Forme (test caché)",
+          "assertion_code": "assert isinstance(Carre(1), Forme)",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_oop_heritage_3",
+          "description": "Forme de base intacte (test caché)",
+          "assertion_code": "assert Forme().aire() == 0",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_data_max",
+      "chapter_id": "ch_data_01",
+      "title": "Plus grande note",
+      "prompt": "Écris une fonction `plus_grand(liste)` qui retourne le plus grand élément d'une liste non vide **sans utiliser `max()`**.",
+      "starter_code": "def plus_grand(liste):\n    pass\n",
+      "solution_hint": "Initialise `meilleur = liste[0]`, puis parcours la liste et remplace `meilleur` si tu trouves plus grand.",
+      "difficulty": "BEGINNER",
+      "xp_reward": 60,
+      "test_cases": [
+        {
+          "id": "tc_data_max_1",
+          "description": "plus_grand([3, 9, 2]) -> 9",
+          "assertion_code": "assert plus_grand([3, 9, 2]) == 9",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_data_max_2",
+          "description": "Nombres négatifs (test caché)",
+          "assertion_code": "assert plus_grand([-5, -2, -9]) == -2",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_data_max_3",
+          "description": "Un seul élément (test caché)",
+          "assertion_code": "assert plus_grand([7]) == 7",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_data_compter",
+      "chapter_id": "ch_data_02",
+      "title": "Compter les lettres",
+      "prompt": "Écris une fonction `compter(texte)` qui retourne un dictionnaire associant chaque caractère du texte à son nombre d'apparitions.",
+      "starter_code": "def compter(texte):\n    resultat = {}\n    # Parcours le texte ici\n    return resultat\n",
+      "solution_hint": "Pour chaque caractère `c`, fais `resultat[c] = resultat.get(c, 0) + 1`.",
+      "difficulty": "INTERMEDIATE",
+      "xp_reward": 80,
+      "test_cases": [
+        {
+          "id": "tc_data_compter_1",
+          "description": "compter('aab') -> {'a': 2, 'b': 1}",
+          "assertion_code": "assert compter('aab') == {'a': 2, 'b': 1}",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_data_compter_2",
+          "description": "Texte vide (test caché)",
+          "assertion_code": "assert compter('') == {}",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_data_compter_3",
+          "description": "Mot 'python' (test caché)",
+          "assertion_code": "assert compter('python')['p'] == 1 and len(compter('python')) == 6",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_data_uniques",
+      "chapter_id": "ch_data_03",
+      "title": "Éléments communs",
+      "prompt": "Écris une fonction `communs(l1, l2)` qui retourne la **liste triée** des éléments présents dans les deux listes, sans doublon.",
+      "starter_code": "def communs(l1, l2):\n    pass\n",
+      "solution_hint": "Convertis en ensembles, prends l'intersection `&`, puis `sorted(...)`.",
+      "difficulty": "INTERMEDIATE",
+      "xp_reward": 70,
+      "test_cases": [
+        {
+          "id": "tc_data_uniques_1",
+          "description": "communs([1, 2, 3], [2, 3, 4]) -> [2, 3]",
+          "assertion_code": "assert communs([1, 2, 3], [2, 3, 4]) == [2, 3]",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_data_uniques_2",
+          "description": "Doublons supprimés (test caché)",
+          "assertion_code": "assert communs([1, 1, 2], [1, 1]) == [1]",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_data_uniques_3",
+          "description": "Aucun élément commun (test caché)",
+          "assertion_code": "assert communs([1], [2]) == []",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_data_comprehension",
+      "chapter_id": "ch_data_04",
+      "title": "Filtrer les mots",
+      "prompt": "Écris une fonction `mots_longs(mots, n)` qui retourne, avec une compréhension de liste, les mots de plus de `n` lettres en **majuscules**.",
+      "starter_code": "def mots_longs(mots, n):\n    pass\n",
+      "solution_hint": "`return [m.upper() for m in mots if len(m) > n]`",
+      "difficulty": "ADVANCED",
+      "xp_reward": 90,
+      "test_cases": [
+        {
+          "id": "tc_data_comprehension_1",
+          "description": "mots_longs(['python', 'go', 'java'], 3) -> ['PYTHON', 'JAVA']",
+          "assertion_code": "assert mots_longs(['python', 'go', 'java'], 3) == ['PYTHON', 'JAVA']",
+          "is_hidden": false,
+          "order_index": 1
+        },
+        {
+          "id": "tc_data_comprehension_2",
+          "description": "Liste vide (test caché)",
+          "assertion_code": "assert mots_longs([], 2) == []",
+          "is_hidden": true,
+          "order_index": 2
+        },
+        {
+          "id": "tc_data_comprehension_3",
+          "description": "Aucun mot assez long (test caché)",
+          "assertion_code": "assert mots_longs(['a', 'bb'], 5) == []",
+          "is_hidden": true,
+          "order_index": 3
+        }
+      ]
+    }
+  ],
+  "quiz_questions": [
+    {
+      "id": "qz_var_01_1",
+      "chapter_id": "ch_var_01",
+      "question_text": "Qu'affiche ce code ?\n```python\nx = 5\nx = x + 2\nprint(x)\n```",
+      "options": [
+        "7",
+        "52",
+        "5",
+        "Une erreur"
+      ],
+      "correct_option_index": 0,
+      "explanation": "x vaut d'abord 5, puis on lui ajoute 2 : x devient 7.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_var_01_2",
+      "chapter_id": "ch_var_01",
+      "question_text": "Quel nom de variable est valide en Python ?",
+      "options": [
+        "2eme_note",
+        "ma note",
+        "ma_note",
+        "ma-note"
+      ],
+      "correct_option_index": 2,
+      "explanation": "Un nom ne peut ni commencer par un chiffre, ni contenir d'espace ou de tiret.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_var_01_3",
+      "chapter_id": "ch_var_01",
+      "question_text": "Que fait le signe `=` en Python ?",
+      "options": [
+        "Il compare deux valeurs",
+        "Il affecte une valeur à une variable",
+        "Il affiche une valeur",
+        "Il crée une fonction"
+      ],
+      "correct_option_index": 1,
+      "explanation": "`=` est l'opérateur d'affectation ; la comparaison s'écrit `==`.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_var_02_1",
+      "chapter_id": "ch_var_02",
+      "question_text": "Qu'affiche ce code ?\n```python\nnom = \"Ali\"\nprint(f\"Salut {nom}\")\n```",
+      "options": [
+        "Salut Ali",
+        "Salut {nom}",
+        "f\"Salut {nom}\"",
+        "Une erreur"
+      ],
+      "correct_option_index": 0,
+      "explanation": "Dans une f-string, {nom} est remplacé par la valeur de la variable.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_var_02_2",
+      "chapter_id": "ch_var_02",
+      "question_text": "Que vaut `len(\"Python\")` ?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "Python"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Le mot Python contient 6 caractères.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_var_02_3",
+      "chapter_id": "ch_var_02",
+      "question_text": "Quel est le résultat de `\"ab\" + \"cd\"` ?",
+      "options": [
+        "\"ab cd\"",
+        "\"abcd\"",
+        "\"cdab\"",
+        "Une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "`+` concatène les chaînes sans ajouter d'espace.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_var_03_1",
+      "chapter_id": "ch_var_03",
+      "question_text": "Que vaut `7 // 2` ?",
+      "options": [
+        "3.5",
+        "3",
+        "4",
+        "1"
+      ],
+      "correct_option_index": 1,
+      "explanation": "`//` est la division entière : elle garde la partie entière.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_var_03_2",
+      "chapter_id": "ch_var_03",
+      "question_text": "Que vaut `10 % 3` ?",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "3.33"
+      ],
+      "correct_option_index": 1,
+      "explanation": "10 = 3 × 3 + 1, le reste est 1.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_var_03_3",
+      "chapter_id": "ch_var_03",
+      "question_text": "Qu'affiche ce code ?\n```python\nprint(2 ** 3)\n```",
+      "options": [
+        "8",
+        "6",
+        "9",
+        "5"
+      ],
+      "correct_option_index": 0,
+      "explanation": "`**` est la puissance : 2³ = 8.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_var_04_1",
+      "chapter_id": "ch_var_04",
+      "question_text": "Que vaut `int(\"8\") + 2` ?",
+      "options": [
+        "\"82\"",
+        "10",
+        "82",
+        "Une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "int(\"8\") donne l'entier 8, donc 8 + 2 = 10.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_var_04_2",
+      "chapter_id": "ch_var_04",
+      "question_text": "Quel est le type de `3.0` ?",
+      "options": [
+        "int",
+        "str",
+        "float",
+        "bool"
+      ],
+      "correct_option_index": 2,
+      "explanation": "Un nombre avec un point décimal est un float.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_var_04_3",
+      "chapter_id": "ch_var_04",
+      "question_text": "Que provoque `\"3\" + 4` ?",
+      "options": [
+        "7",
+        "\"34\"",
+        "Une TypeError",
+        "\"7\""
+      ],
+      "correct_option_index": 2,
+      "explanation": "On ne peut pas additionner une chaîne et un entier sans conversion.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_ctrl_01_1",
+      "chapter_id": "ch_ctrl_01",
+      "question_text": "Qu'affiche ce code ?\n```python\nx = 15\nif x > 20:\n    print(\"A\")\nelif x > 10:\n    print(\"B\")\nelse:\n    print(\"C\")\n```",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "Rien"
+      ],
+      "correct_option_index": 1,
+      "explanation": "15 n'est pas > 20, mais 15 > 10 : on entre dans le elif.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_ctrl_01_2",
+      "chapter_id": "ch_ctrl_01",
+      "question_text": "Quel opérateur teste l'égalité ?",
+      "options": [
+        "=",
+        "==",
+        "===",
+        "!="
+      ],
+      "correct_option_index": 1,
+      "explanation": "`==` compare, `=` affecte.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_ctrl_01_3",
+      "chapter_id": "ch_ctrl_01",
+      "question_text": "Que vaut `True and False` ?",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "Une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "`and` n'est vrai que si les deux côtés sont vrais.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_ctrl_02_1",
+      "chapter_id": "ch_ctrl_02",
+      "question_text": "Combien de fois `print` est-il appelé ?\n```python\nfor i in range(5):\n    print(i)\n```",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "correct_option_index": 1,
+      "explanation": "range(5) produit 0, 1, 2, 3, 4 : 5 valeurs.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_ctrl_02_2",
+      "chapter_id": "ch_ctrl_02",
+      "question_text": "Quelles valeurs produit `range(2, 5)` ?",
+      "options": [
+        "2, 3, 4, 5",
+        "2, 3, 4",
+        "3, 4, 5",
+        "2, 5"
+      ],
+      "correct_option_index": 1,
+      "explanation": "La borne de fin est exclue.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_ctrl_02_3",
+      "chapter_id": "ch_ctrl_02",
+      "question_text": "Qu'affiche ce code ?\n```python\ns = 0\nfor i in range(4):\n    s += i\nprint(s)\n```",
+      "options": [
+        "6",
+        "3",
+        "9",
+        "0"
+      ],
+      "correct_option_index": 0,
+      "explanation": "0 + 1 + 2 + 3 = 6.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_ctrl_03_1",
+      "chapter_id": "ch_ctrl_03",
+      "question_text": "Qu'affiche ce code ?\n```python\nfor i in range(5):\n    if i == 3:\n        break\n    print(i, end=' ')\n```",
+      "options": [
+        "0 1 2",
+        "0 1 2 3",
+        "1 2 3",
+        "Rien"
+      ],
+      "correct_option_index": 0,
+      "explanation": "break arrête la boucle avant d'afficher 3.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_ctrl_03_2",
+      "chapter_id": "ch_ctrl_03",
+      "question_text": "Que se passe-t-il si la condition d'un `while` reste toujours vraie ?",
+      "options": [
+        "La boucle s'exécute une fois",
+        "Une SyntaxError",
+        "La boucle est infinie",
+        "Python l'ignore"
+      ],
+      "correct_option_index": 2,
+      "explanation": "Sans changement de la condition, la boucle ne s'arrête jamais.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_ctrl_03_3",
+      "chapter_id": "ch_ctrl_03",
+      "question_text": "Que fait `continue` ?",
+      "options": [
+        "Il quitte la boucle",
+        "Il passe au tour suivant",
+        "Il recommence le programme",
+        "Il ne fait rien"
+      ],
+      "correct_option_index": 1,
+      "explanation": "continue saute la fin du tour courant et passe à l'itération suivante.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_func_01_1",
+      "chapter_id": "ch_func_01",
+      "question_text": "Qu'affiche ce code ?\n```python\ndef double(n):\n    return n * 2\n\nprint(double(3))\n```",
+      "options": [
+        "5",
+        "6",
+        "None",
+        "Une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "double(3) retourne 3 * 2 = 6.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_func_01_2",
+      "chapter_id": "ch_func_01",
+      "question_text": "Que retourne une fonction sans `return` ?",
+      "options": [
+        "0",
+        "\"\"",
+        "None",
+        "False"
+      ],
+      "correct_option_index": 2,
+      "explanation": "Par défaut, une fonction renvoie None.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_func_01_3",
+      "chapter_id": "ch_func_01",
+      "question_text": "Quel mot-clé définit une fonction ?",
+      "options": [
+        "function",
+        "def",
+        "fun",
+        "define"
+      ],
+      "correct_option_index": 1,
+      "explanation": "En Python, on écrit `def nom():`.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_func_01_4",
+      "chapter_id": "ch_func_01",
+      "question_text": "Que vaut `\"abc\"[::-1]` ?",
+      "options": [
+        "\"abc\"",
+        "\"cba\"",
+        "\"a\"",
+        "Une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Un pas de -1 parcourt la chaîne à l'envers.",
+      "order_index": 4
+    },
+    {
+      "id": "qz_func_01_5",
+      "chapter_id": "ch_func_01",
+      "question_text": "Pourquoi utiliser des fonctions ?",
+      "options": [
+        "Pour ralentir le code",
+        "Pour réutiliser du code",
+        "C'est obligatoire",
+        "Pour éviter les variables"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Les fonctions évitent de répéter le même code.",
+      "order_index": 5
+    },
+    {
+      "id": "qz_func_02_1",
+      "chapter_id": "ch_func_02",
+      "question_text": "Qu'affiche ce code ?\n```python\ndef f(x, y=2):\n    return x * y\n\nprint(f(3))\n```",
+      "options": [
+        "3",
+        "6",
+        "32",
+        "TypeError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "y prend sa valeur par défaut 2, donc f(3) retourne 3 × 2 = 6.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_func_02_2",
+      "chapter_id": "ch_func_02",
+      "question_text": "Quelle définition est correcte ?",
+      "options": [
+        "def f(a=1, b):",
+        "def f(a, b=1):",
+        "def f(=1 a, b):",
+        "def f(a b=1):"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Les paramètres par défaut viennent après les paramètres obligatoires.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_func_02_3",
+      "chapter_id": "ch_func_02",
+      "question_text": "Que vaut `f(1, 5)` si `def f(x, y=2): return x + y` ?",
+      "options": [
+        "3",
+        "6",
+        "7",
+        "Une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "y reçoit 5, donc 1 + 5 = 6.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_func_02_4",
+      "chapter_id": "ch_func_02",
+      "question_text": "Comment appeler `saluer(nom, message)` avec un argument nommé ?",
+      "options": [
+        "saluer(message: \"Hi\", nom: \"Ali\")",
+        "saluer(message=\"Hi\", nom=\"Ali\")",
+        "saluer(\"Hi\" = message)",
+        "saluer[nom=\"Ali\"]"
+      ],
+      "correct_option_index": 1,
+      "explanation": "On écrit nom_du_parametre=valeur.",
+      "order_index": 4
+    },
+    {
+      "id": "qz_func_02_5",
+      "chapter_id": "ch_func_02",
+      "question_text": "Combien d'arguments au minimum pour `def g(a, b, c=0)` ?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_option_index": 2,
+      "explanation": "a et b sont obligatoires, c est optionnel.",
+      "order_index": 5
+    },
+    {
+      "id": "qz_func_03_1",
+      "chapter_id": "ch_func_03",
+      "question_text": "Qu'affiche ce code ?\n```python\nx = 10\n\ndef f():\n    return x\n\nprint(f())\n```",
+      "options": [
+        "10",
+        "5",
+        "NameError",
+        "None"
+      ],
+      "correct_option_index": 0,
+      "explanation": "La fonction lit la variable globale x.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_func_03_2",
+      "chapter_id": "ch_func_03",
+      "question_text": "Que provoque ce code ?\n```python\ndef g():\n    y = 3\n\ng()\nprint(y)\n```",
+      "options": [
+        "Affiche 3",
+        "NameError",
+        "Affiche None",
+        "SyntaxError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "y est locale à g : elle n'existe pas en dehors.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_func_03_3",
+      "chapter_id": "ch_func_03",
+      "question_text": "Une variable créée dans une fonction est…",
+      "options": [
+        "globale",
+        "locale",
+        "constante",
+        "partagée"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Elle est locale à la fonction.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_func_04_1",
+      "chapter_id": "ch_func_04",
+      "question_text": "Que retourne `f(3)` ?\n```python\ndef f(n):\n    if n == 1:\n        return 1\n    return n + f(n - 1)\n```",
+      "options": [
+        "3",
+        "6",
+        "1",
+        "RecursionError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "f(3) = 3 + f(2) = 3 + 2 + f(1) = 6.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_func_04_2",
+      "chapter_id": "ch_func_04",
+      "question_text": "Qu'est-ce qu'un cas de base ?",
+      "options": [
+        "Le premier appel",
+        "La condition qui arrête la récursion",
+        "Une variable globale",
+        "Un paramètre par défaut"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Le cas de base renvoie un résultat sans nouvel appel récursif.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_func_04_3",
+      "chapter_id": "ch_func_04",
+      "question_text": "Que se passe-t-il sans cas de base ?",
+      "options": [
+        "Rien",
+        "Le résultat vaut 0",
+        "Une RecursionError",
+        "Une SyntaxError"
+      ],
+      "correct_option_index": 2,
+      "explanation": "La pile d'appels déborde : Python lève une RecursionError.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_oop_01_1",
+      "chapter_id": "ch_oop_01",
+      "question_text": "Que représente `self` ?",
+      "options": [
+        "La classe",
+        "L'objet courant",
+        "Une variable globale",
+        "Le module"
+      ],
+      "correct_option_index": 1,
+      "explanation": "self désigne l'instance sur laquelle on appelle la méthode.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_oop_01_2",
+      "chapter_id": "ch_oop_01",
+      "question_text": "Qu'affiche ce code ?\n```python\nclass Point:\n    def __init__(self, x):\n        self.x = x\n\np = Point(3)\nprint(p.x)\n```",
+      "options": [
+        "Point",
+        "3",
+        "None",
+        "AttributeError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "p.x a été initialisé à 3 par le constructeur.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_oop_01_3",
+      "chapter_id": "ch_oop_01",
+      "question_text": "Quand `__init__` est-il appelé ?",
+      "options": [
+        "Jamais automatiquement",
+        "À la création de l'objet",
+        "À la fin du programme",
+        "À chaque print"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Le constructeur s'exécute lors de `MaClasse(...)`.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_oop_02_1",
+      "chapter_id": "ch_oop_02",
+      "question_text": "Que signifie un `_` au début d'un attribut ?",
+      "options": [
+        "Il est supprimé",
+        "Il est privé par convention",
+        "Il est global",
+        "C'est une erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "C'est une convention : l'attribut est interne à la classe.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_oop_02_2",
+      "chapter_id": "ch_oop_02",
+      "question_text": "Qu'affiche ce code ?\n```python\nclass Sac:\n    def __init__(self):\n        self.poids = 0\n    def ajouter(self, p):\n        self.poids += p\n\ns = Sac()\ns.ajouter(5)\ns.ajouter(5)\nprint(s.poids)\n```",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "None"
+      ],
+      "correct_option_index": 2,
+      "explanation": "Deux appels à ajouter(5) : 0 + 5 + 5 = 10.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_oop_02_3",
+      "chapter_id": "ch_oop_02",
+      "question_text": "Une méthode est…",
+      "options": [
+        "une variable",
+        "une fonction définie dans une classe",
+        "un module",
+        "un type"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Une méthode est une fonction attachée à une classe.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_oop_03_1",
+      "chapter_id": "ch_oop_03",
+      "question_text": "Comment déclarer `B` héritant de `A` ?",
+      "options": [
+        "class B extends A:",
+        "class B(A):",
+        "class B inherits A:",
+        "class B -> A:"
+      ],
+      "correct_option_index": 1,
+      "explanation": "En Python : `class Enfant(Parent):`.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_oop_03_2",
+      "chapter_id": "ch_oop_03",
+      "question_text": "Qu'affiche ce code ?\n```python\nclass A:\n    def nom(self):\n        return 'A'\n\nclass B(A):\n    def nom(self):\n        return 'B'\n\nprint(B().nom())\n```",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "Erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "B redéfinit la méthode nom().",
+      "order_index": 2
+    },
+    {
+      "id": "qz_oop_03_3",
+      "chapter_id": "ch_oop_03",
+      "question_text": "À quoi sert `super()` ?",
+      "options": [
+        "À supprimer le parent",
+        "À appeler une méthode du parent",
+        "À créer une classe",
+        "À importer un module"
+      ],
+      "correct_option_index": 1,
+      "explanation": "super() donne accès aux méthodes de la classe parent.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_data_01_1",
+      "chapter_id": "ch_data_01",
+      "question_text": "Que vaut `[10, 20, 30][1]` ?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "IndexError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Les indices commencent à 0.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_data_01_2",
+      "chapter_id": "ch_data_01",
+      "question_text": "Qu'affiche ce code ?\n```python\nL = [1, 2, 3, 4]\nprint(L[1:3])\n```",
+      "options": [
+        "[1, 2]",
+        "[2, 3]",
+        "[2, 3, 4]",
+        "[1, 2, 3]"
+      ],
+      "correct_option_index": 1,
+      "explanation": "L[1:3] prend les indices 1 et 2.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_data_01_3",
+      "chapter_id": "ch_data_01",
+      "question_text": "Quelle méthode ajoute un élément à la fin d'une liste ?",
+      "options": [
+        "add()",
+        "push()",
+        "append()",
+        "insert_end()"
+      ],
+      "correct_option_index": 2,
+      "explanation": "On utilise liste.append(x).",
+      "order_index": 3
+    },
+    {
+      "id": "qz_data_01_4",
+      "chapter_id": "ch_data_01",
+      "question_text": "Que vaut `[1, 2, 3][-1]` ?",
+      "options": [
+        "1",
+        "3",
+        "-1",
+        "IndexError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "L'indice -1 désigne le dernier élément.",
+      "order_index": 4
+    },
+    {
+      "id": "qz_data_02_1",
+      "chapter_id": "ch_data_02",
+      "question_text": "Qu'affiche ce code ?\n```python\nd = {'nom': 'Ali'}\nprint(d['nom'])\n```",
+      "options": [
+        "nom",
+        "Ali",
+        "{'nom': 'Ali'}",
+        "KeyError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "d['nom'] renvoie la valeur associée à la clé 'nom'.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_data_02_2",
+      "chapter_id": "ch_data_02",
+      "question_text": "Que retourne `{'a': 1}.get('b', 0)` ?",
+      "options": [
+        "None",
+        "1",
+        "0",
+        "KeyError"
+      ],
+      "correct_option_index": 2,
+      "explanation": "get renvoie la valeur par défaut si la clé est absente.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_data_02_3",
+      "chapter_id": "ch_data_02",
+      "question_text": "Quelle erreur provoque l'accès à une clé absente avec `d[cle]` ?",
+      "options": [
+        "IndexError",
+        "KeyError",
+        "NameError",
+        "ValueError"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Une clé inexistante lève une KeyError.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_data_03_1",
+      "chapter_id": "ch_data_03",
+      "question_text": "Que vaut `len({1, 1, 2})` ?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "Erreur"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Un ensemble ne garde que les éléments uniques.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_data_03_2",
+      "chapter_id": "ch_data_03",
+      "question_text": "Que provoque `t[0] = 5` si `t = (1, 2)` ?",
+      "options": [
+        "t vaut (5, 2)",
+        "Une TypeError",
+        "t vaut [5, 2]",
+        "Rien"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Un tuple n'est pas modifiable.",
+      "order_index": 2
+    },
+    {
+      "id": "qz_data_03_3",
+      "chapter_id": "ch_data_03",
+      "question_text": "Que vaut `{1, 2} & {2, 3}` ?",
+      "options": [
+        "{1, 2, 3}",
+        "{2}",
+        "{1, 3}",
+        "set()"
+      ],
+      "correct_option_index": 1,
+      "explanation": "& est l'intersection : les éléments communs.",
+      "order_index": 3
+    },
+    {
+      "id": "qz_data_04_1",
+      "chapter_id": "ch_data_04",
+      "question_text": "Qu'affiche ce code ?\n```python\nprint([x * 2 for x in [1, 2, 3]])\n```",
+      "options": [
+        "[1, 2, 3]",
+        "[2, 4, 6]",
+        "[1, 4, 9]",
+        "[0, 2, 4]"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Chaque élément est multiplié par 2.",
+      "order_index": 1
+    },
+    {
+      "id": "qz_data_04_2",
+      "chapter_id": "ch_data_04",
+      "question_text": "Que vaut `[x for x in range(5) if x > 2]` ?",
+      "options": [
+        "[3, 4]",
+        "[2, 3, 4]",
+        "[0, 1, 2]",
+        "[3, 4, 5]"
+      ],
+      "correct_option_index": 0,
+      "explanation": "Seuls 3 et 4 sont > 2 dans range(5).",
+      "order_index": 2
+    },
+    {
+      "id": "qz_data_04_3",
+      "chapter_id": "ch_data_04",
+      "question_text": "Quel est l'avantage d'une compréhension ?",
+      "options": [
+        "Elle est plus lente",
+        "Elle est plus concise",
+        "Elle modifie la liste d'origine",
+        "Elle évite les variables"
+      ],
+      "correct_option_index": 1,
+      "explanation": "Elle exprime une transformation de liste en une ligne.",
+      "order_index": 3
+    }
+  ],
   "badges": [
     {
       "id": "badge_first_run",
@@ -125,6 +1774,62 @@
       "description": "Valider tous les défis du module Fonctions.",
       "icon_name": "functions",
       "criteria_code": "MODULE_FUNCTIONS_COMPLETE"
+    },
+    {
+      "id": "badge_first_challenge",
+      "title": "Premier Défi",
+      "description": "Réussir votre premier défi de code.",
+      "icon_name": "emoji_events",
+      "criteria_code": "FIRST_EXERCISE"
+    },
+    {
+      "id": "badge_streak_3",
+      "title": "Bon Rythme",
+      "description": "Apprendre 3 jours de suite.",
+      "icon_name": "bolt",
+      "criteria_code": "STREAK_3_DAYS"
+    },
+    {
+      "id": "badge_perfect_quiz",
+      "title": "Sans Faute",
+      "description": "Obtenir 100 % à un QCM.",
+      "icon_name": "verified",
+      "criteria_code": "PERFECT_QUIZ"
+    },
+    {
+      "id": "badge_var_master",
+      "title": "Maître des Variables",
+      "description": "Terminer le module Variables & Types.",
+      "icon_name": "data_object",
+      "criteria_code": "MODULE_VARIABLES_COMPLETE"
+    },
+    {
+      "id": "badge_ctrl_master",
+      "title": "Pilote de Boucles",
+      "description": "Terminer le module Structures de Contrôle.",
+      "icon_name": "alt_route",
+      "criteria_code": "MODULE_CONTROL_FLOW_COMPLETE"
+    },
+    {
+      "id": "badge_oop_master",
+      "title": "Architecte Objet",
+      "description": "Terminer le module Programmation Orientée Objet.",
+      "icon_name": "category",
+      "criteria_code": "MODULE_OOP_COMPLETE"
+    },
+    {
+      "id": "badge_data_master",
+      "title": "Data Ninja",
+      "description": "Terminer le module Manipulation de Données.",
+      "icon_name": "table_chart",
+      "criteria_code": "MODULE_DATA_MANIPULATION_COMPLETE"
+    },
+    {
+      "id": "badge_xp_500",
+      "title": "500 XP",
+      "description": "Cumuler 500 points d'expérience.",
+      "icon_name": "star",
+      "criteria_code": "XP_500"
     }
   ]
 }
